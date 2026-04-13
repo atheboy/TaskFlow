@@ -1,98 +1,105 @@
 # TaskFlow — Full-Stack Task & Project Manager
 
-A full-stack task management app built with React, Node.js, Express, and SQLite.
+TaskFlow er en fullstack nettapp hvor du kan opprette prosjekter, legge til oppgaver, sette prioritet og følge fremdriften — alt lagret i en lokal database.
 
-## Stack
+---
 
-| Layer | Tech |
-|---|---|
-| Frontend | React 18, CSS Modules |
-| Backend | Node.js, Express |
-| Database | SQLite (via better-sqlite3) |
-| Auth | JWT + bcrypt |
+## Hva du trenger å installere først
 
-## Features
+Før du kan kjøre appen må du ha to programmer installert på PC-en:
 
-- **Auth** — Register/login with JWT sessions
-- **Projects** — Create, edit, delete projects with color labels
-- **Tasks** — Full CRUD with status, priority, due dates
-- **Dashboard** — Stats, progress bars, priority breakdown, recent tasks
-- **Search & Filter** — Filter tasks by status, priority, project, or keyword
-- **Status cycling** — Click the circle on any task to cycle todo → in progress → done
+### 1. Node.js
+- Gå til: https://nodejs.org
+- Klikk på den store grønne knappen som sier LTS
+- Last ned og installer — klikk Next hele veien
+- Restart PC-en etter installasjon
 
-## Getting Started
+### 2. Git
+- Gå til: https://git-scm.com/download/win
+- Last ned og installer — klikk Next hele veien
 
-### 1. Install dependencies
+---
 
-```bash
-# Install root tools
-npm install
+## Last ned prosjektet
 
-# Install server + client
-npm run install:all
-```
+Åpne PowerShell (søk etter det i Start-menyen) og kjør:
 
-### 2. Run both servers
+    git clone https://github.com/atheboy/TaskFlow.git
+    cd TaskFlow
 
-Open **two terminals**:
+---
 
-**Terminal 1 — Backend (port 5000):**
-```bash
-cd server
-npm start
-```
+## Installer avhengigheter
 
-**Terminal 2 — Frontend (port 3000):**
-```bash
-cd client
-npm start
-```
+Kjør disse kommandoene én etter én:
 
-Then open [http://localhost:3000](http://localhost:3000).
+    cd server
+    npm install
+    cd ../client
+    npm install
+    cd ..
 
-Register a new account and start creating projects and tasks.
+---
 
-## Project Structure
+## Start appen
 
-```
-taskflow/
-├── server/
-│   ├── index.js          # Express app entry
-│   ├── db.js             # SQLite schema & connection
-│   ├── middleware/
-│   │   └── auth.js       # JWT middleware
-│   └── routes/
-│       ├── auth.js       # POST /api/auth/login|register
-│       ├── projects.js   # CRUD /api/projects
-│       ├── tasks.js      # CRUD /api/tasks
-│       └── stats.js      # GET /api/stats
-└── client/
-    └── src/
-        ├── App.js
-        ├── api.js            # All fetch calls
-        ├── context/
-        │   └── AuthContext.js
-        ├── components/
-        │   └── Sidebar.js
-        └── pages/
-            ├── AuthPage.js
-            ├── DashboardPage.js
-            ├── ProjectsPage.js
-            └── TasksPage.js
-```
+Du trenger to PowerShell-vinduer åpne samtidig.
 
-## API Endpoints
+VINDU 1 — Start backend (serveren):
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | /api/auth/register | Create account |
-| POST | /api/auth/login | Sign in |
-| GET | /api/projects | List projects |
-| POST | /api/projects | Create project |
-| PUT | /api/projects/:id | Update project |
-| DELETE | /api/projects/:id | Delete project |
-| GET | /api/tasks | List tasks (with filters) |
-| POST | /api/tasks | Create task |
-| PUT | /api/tasks/:id | Update task |
-| DELETE | /api/tasks/:id | Delete task |
-| GET | /api/stats | Dashboard statistics |
+    cd TaskFlow\server
+    node index.js
+
+Du skal se:
+    TaskFlow server running on port 5000
+    Database initialized
+
+VINDU 2 — Start frontend (nettsiden):
+
+    cd TaskFlow\client
+    $env:DANGEROUSLY_DISABLE_HOST_CHECK="true"
+    npm start
+
+Nettleseren åpner seg automatisk på http://localhost:3000
+
+---
+
+## Bruk appen
+
+1. Registrer en ny konto med navn, e-post og passord
+2. Gå til Projects og opprett et prosjekt
+3. Gå til Tasks og legg til oppgaver i prosjektet
+4. Klikk på sirkelen ved siden av en oppgave for å endre status
+5. Når alle oppgaver er fullført, oppdateres prosjektet automatisk til Completed
+
+---
+
+## Stoppe appen
+
+Trykk Ctrl + C i begge PowerShell-vinduer for å stoppe.
+
+---
+
+## Teknisk stack
+
+Frontend:        React 18, CSS Modules
+Backend:         Node.js, Express
+Database:        SQLite (sql.js)
+Autentisering:   JWT + bcrypt
+
+---
+
+## Prosjektstruktur
+
+TaskFlow/
+    server/              Backend API
+        index.js         Startpunkt for serveren
+        db.js            Databaseoppsett
+        middleware/      JWT-autentisering
+        routes/          API-endepunkter
+    client/              Frontend React-app
+        src/
+            pages/       Sider (Dashboard, Prosjekter, Oppgaver)
+            components/  Gjenbrukbare komponenter
+            context/     Innloggingstilstand
+'@ | Set-Content "$env:USERPROFILE\Downloads\TaskFlow-oppsett.txt"

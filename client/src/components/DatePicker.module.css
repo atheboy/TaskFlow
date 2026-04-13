@@ -1,0 +1,24 @@
+.wrapper{position:relative;width:100%}
+.trigger{width:100%;display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:"Mulish",sans-serif;font-size:0.9rem;padding:10px 14px;border-radius:var(--radius);cursor:pointer;text-align:left;transition:border-color 0.2s}
+.trigger:hover,.triggerOpen{border-color:var(--blue)}
+.calIcon{font-size:0.85rem;flex-shrink:0}
+.triggerValue{flex:1;color:var(--text)}
+.triggerPlaceholder{flex:1;color:var(--text-muted)}
+.clearBtn{color:var(--text-muted);font-size:0.75rem;padding:2px 4px;border-radius:4px;transition:color 0.15s;flex-shrink:0}
+.clearBtn:hover{color:var(--red)}
+.calendar{position:absolute;top:calc(100% + 6px);left:0;z-index:300;background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:16px;width:260px;box-shadow:0 16px 40px rgba(0,0,0,0.5);animation:fadeDown 0.15s ease}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.calHeader{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.monthYear{font-family:"Syne",sans-serif;font-size:0.95rem;font-weight:700;color:var(--text)}
+.navBtn{background:var(--surface2);border:1px solid var(--border);color:var(--text-soft);width:28px;height:28px;border-radius:6px;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.navBtn:hover{border-color:var(--blue);color:var(--blue)}
+.dayNames{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:6px}
+.dayNames span{text-align:center;font-size:0.72rem;font-weight:600;color:var(--text-muted);padding:4px 0;text-transform:uppercase;letter-spacing:0.04em}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.day{background:none;border:none;color:var(--text-soft);font-family:"Mulish",sans-serif;font-size:0.82rem;width:32px;height:32px;border-radius:6px;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center}
+.day:hover{background:var(--surface2);color:var(--text)}
+.today{color:var(--blue);font-weight:700}
+.selected{background:var(--blue)!important;color:#fff!important;font-weight:600}
+.calFooter{margin-top:12px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:center}
+.todayBtn{background:none;border:1px solid var(--border2);color:var(--blue);font-family:"Mulish",sans-serif;font-size:0.8rem;font-weight:600;padding:5px 14px;border-radius:6px;cursor:pointer;transition:all 0.15s}
+.todayBtn:hover{background:var(--blue-dim)}

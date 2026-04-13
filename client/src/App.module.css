@@ -1,0 +1,16 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 32px;
+  max-width: calc(100vw - 240px);
+}
+
+@media (max-width: 768px) {
+  .layout { flex-direction: column; }
+  .main { max-width: 100vw; padding: 16px; }
+}

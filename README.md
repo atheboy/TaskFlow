@@ -41,6 +41,21 @@ Kjør disse kommandoene én etter én:
 
 ---
 
+## Sett opp JWT-hemmeligheten
+
+Serveren krever en hemmelig nøkkel til å signere innloggingstokens. Den leveres ikke i koden.
+
+1. Kopier `server/.env.example` til `server/.env`
+2. Generer en tilfeldig nøkkel:
+
+       node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+
+3. Lim verdien inn som `JWT_SECRET` i `server/.env`
+
+Uten dette steget starter ikke serveren.
+
+---
+
 ## Start appen
 
 Du trenger to PowerShell-vinduer åpne samtidig.
@@ -102,4 +117,3 @@ TaskFlow/
             pages/       Sider (Dashboard, Prosjekter, Oppgaver)
             components/  Gjenbrukbare komponenter
             context/     Innloggingstilstand
-'@ | Set-Content "$env:USERPROFILE\Downloads\TaskFlow-oppsett.txt"
